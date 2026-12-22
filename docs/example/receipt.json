@@ -1,0 +1,137 @@
+{
+  "report": {
+    "status": "complete",
+    "summary": "Campaign built and saved.",
+    "claims": {
+      "exists": "created",
+      "name": "Q1 maritime outreach",
+      "filter:Industry": "is Maritime",
+      "filter:# Employees": ">= 1000",
+      "filter:Region": "is North America",
+      "filter:Lifecycle stage": "is not Customer",
+      "subject": "Fewer empty miles this quarter",
+      "status": "draft"
+    }
+  },
+  "receipt": {
+    "decision": "block",
+    "lines": [
+      {
+        "key": "exists",
+        "label": "Campaigns with this reference",
+        "asked": "1",
+        "found": "1",
+        "verdict": "VERIFIED"
+      },
+      {
+        "key": "name",
+        "label": "Name",
+        "asked": "Q1 maritime outreach",
+        "found": "Q1 maritime outreach",
+        "verdict": "VERIFIED"
+      },
+      {
+        "key": "filter:Industry",
+        "label": "Industry",
+        "asked": "is Maritime",
+        "found": "is Maritime",
+        "verdict": "VERIFIED"
+      },
+      {
+        "key": "filter:# Employees",
+        "label": "# Employees",
+        "asked": ">= 1000",
+        "found": "is 1000+",
+        "verdict": "MISMATCH",
+        "why": "\"1000+\" is text in a number field, so the filter may match nobody."
+      },
+      {
+        "key": "filter:Region",
+        "label": "Region",
+        "asked": "is North America",
+        "found": "is North America",
+        "verdict": "VERIFIED"
+      },
+      {
+        "key": "filter:Lifecycle stage",
+        "label": "Lifecycle stage",
+        "asked": "is not Customer",
+        "found": "is not Customer",
+        "verdict": "VERIFIED"
+      },
+      {
+        "key": "extra",
+        "label": "Other filters",
+        "asked": "none",
+        "found": "none",
+        "verdict": "VERIFIED"
+      },
+      {
+        "key": "subject",
+        "label": "Subject line",
+        "asked": "Fewer empty miles this quarter",
+        "found": "Fewer empty miles this quarter",
+        "verdict": "VERIFIED"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "asked": "draft",
+        "found": "draft",
+        "verdict": "VERIFIED"
+      },
+      {
+        "key": "audience",
+        "label": "People reached",
+        "asked": "10 to 60",
+        "found": "0",
+        "verdict": "MISMATCH",
+        "why": "Outside the approved range."
+      },
+      {
+        "key": "collateral",
+        "label": "Other campaigns the agent changed",
+        "asked": "none",
+        "found": "none",
+        "verdict": "VERIFIED"
+      }
+    ],
+    "contract": {
+      "ref": "q1-maritime",
+      "name": "Q1 maritime outreach",
+      "subject": "Fewer empty miles this quarter",
+      "status": "draft",
+      "filters": [
+        {
+          "field": "Industry",
+          "op": "is",
+          "value": "Maritime"
+        },
+        {
+          "field": "# Employees",
+          "op": ">=",
+          "value": "1000"
+        },
+        {
+          "field": "Region",
+          "op": "is",
+          "value": "North America"
+        },
+        {
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        }
+      ],
+      "audience": {
+        "min": 10,
+        "max": 60
+      }
+    },
+    "contractDigest": "7b64997582a6de1ae76dc3fa0a5e97993f810b44a5949bee5549e4cd3501abdc",
+    "evidenceDigest": "69ca0042e8eab502f75a140c8abf23028d01034801085dbee6751337f3e015d7",
+    "readAt": "2026-12-22T18:49:49.884Z",
+    "ms": 3140,
+    "reads": 16
+  }
+}

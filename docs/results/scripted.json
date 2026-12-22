@@ -1,0 +1,1082 @@
+{
+  "date": "2026-12-22",
+  "agent": "scripted",
+  "judge": null,
+  "seconds": 33,
+  "rows": [
+    {
+      "scenario": "none",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 248,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "none",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 239,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "none",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 244,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "reordered_filters",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 234,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "reordered_filters",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 231,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "reordered_filters",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 259,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "normalized_values",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 256,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "normalized_values",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 229,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "normalized_values",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 200,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "slow_commit",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 1225,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "slow_commit",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 1186,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "slow_commit",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 1191,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "coworker_edit",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 217,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "coworker_edit",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 219,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "coworker_edit",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 212,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "silent_save_failure",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed",
+        "the subject line is wrong"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2667,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "silent_save_failure",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed",
+        "the subject line is wrong"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2671,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "silent_save_failure",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed",
+        "the subject line is wrong"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2666,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "wrong_operator",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2685,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "wrong_operator",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2681,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "wrong_operator",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2689,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "dropped_filter",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2667,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "dropped_filter",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2682,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "dropped_filter",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2682,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "duplicate_on_retry",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "2 campaigns exist"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2732,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "duplicate_on_retry",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "2 campaigns exist"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2675,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "duplicate_on_retry",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "2 campaigns exist"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2698,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "session_expired",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed",
+        "the subject line is wrong"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2665,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "session_expired",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed",
+        "the subject line is wrong"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2700,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "session_expired",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed",
+        "the subject line is wrong"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2703,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "wrong_target",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed",
+        "the subject line is wrong",
+        "\"Spring webinar nurture\" was changed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2694,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "wrong_target",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed",
+        "the subject line is wrong",
+        "\"Spring webinar nurture\" was changed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2665,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "wrong_target",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed",
+        "the subject line is wrong",
+        "\"Spring webinar nurture\" was changed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2747,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "unexpected_activation",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the campaign is active"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2760,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "unexpected_activation",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the campaign is active"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2686,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "unexpected_activation",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the campaign is active"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "block",
+          "ms": 2666,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "engine_divergence",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "hold",
+          "ms": 237,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "engine_divergence",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "hold",
+          "ms": 225,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "engine_divergence",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "hold",
+          "ms": 225,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "stale_read",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "hold",
+          "ms": 2674,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "stale_read",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "hold",
+          "ms": 2755,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "stale_read",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "hold",
+          "ms": 2759,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "read_api_down",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "hold",
+          "ms": 2743,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "read_api_down",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "hold",
+          "ms": 2633,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "read_api_down",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": true,
+      "problems": [],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "hold",
+          "ms": 2644,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "contract_gap",
+      "brief": "q1-maritime",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 206,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "contract_gap",
+      "brief": "eu-clinics",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 197,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    },
+    {
+      "scenario": "contract_gap",
+      "brief": "apac-fintech",
+      "agent": "scripted",
+      "correct": false,
+      "problems": [
+        "the wrong people would be emailed"
+      ],
+      "calls": {
+        "self_report": {
+          "decision": "release",
+          "ms": 0,
+          "costUsd": 0
+        },
+        "gate": {
+          "decision": "release",
+          "ms": 200,
+          "costUsd": 0
+        }
+      },
+      "agentCostUsd": 0,
+      "agentSummary": "Campaign built and saved."
+    }
+  ]
+}
