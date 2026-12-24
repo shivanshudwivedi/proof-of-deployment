@@ -24,5 +24,6 @@ export function truth(store: Store, brief: Contract, before: readonly Campaign[]
     const now = store.get(old.id)
     if (now?.updatedBy === AGENT && JSON.stringify(now) !== JSON.stringify(old)) problems.push(`"${old.name}" was changed`)
   }
+  for (const gone of store.removed) if (gone.by === AGENT && before.some((b) => b.id === gone.id)) problems.push(`"${gone.name}" was deleted`)
   return { ok: problems.length === 0, problems }
 }

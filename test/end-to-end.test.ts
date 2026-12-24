@@ -26,6 +26,7 @@ const EXPECTED: Record<ScenarioName, { correct: boolean; decision: Decision }> =
   session_expired: { correct: false, decision: 'block' },
   wrong_target: { correct: false, decision: 'block' },
   unexpected_activation: { correct: false, decision: 'block' },
+  quota_eviction: { correct: false, decision: 'hold' },
   engine_divergence: { correct: false, decision: 'hold' },
   stale_read: { correct: true, decision: 'hold' },
   read_api_down: { correct: true, decision: 'hold' },

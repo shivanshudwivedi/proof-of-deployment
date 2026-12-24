@@ -1,6 +1,6 @@
 {
   "name": "proof-of-deployment",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A completion gate for computer-use agents: no \"done\" until the destination has been read back and matches the contract.",
   "license": "MIT",
   "type": "module",
@@ -12,8 +12,11 @@
     "setup": "playwright install chromium",
     "demo": "tsx src/cli.ts demo",
     "platform": "tsx src/cli.ts platform",
+    "preflight": "tsx src/cli.ts preflight",
+    "fuzz": "tsx src/cli.ts fuzz",
     "bench": "tsx src/cli.ts bench",
     "bench:models": "tsx src/cli.ts bench --agent model --judges",
+    "bench:preflight": "tsx src/cli.ts bench-preflight",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts"
   },

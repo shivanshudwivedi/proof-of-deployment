@@ -1,10 +1,15 @@
 import { FIELDS, showFilter, type Filter } from '../contract.ts'
 
-const tidy = (s: string): string => s.trim().replace(/\s+/g, ' ')
+// Only outer spaces are ignored. A double space inside a value can stop a filter from matching anyone.
 /** For filter values, which platforms match without regard to case. */
-export const sameText = (a: string, b: string): boolean => tidy(a).toLowerCase() === tidy(b).toLowerCase()
+export const sameText = (a: string, b: string): boolean => a.trim().toLowerCase() === b.trim().toLowerCase()
 /** For copy that people will read, where case matters. */
-export const sameCopy = (a: string, b: string): boolean => tidy(a) === tidy(b)
+export const sameCopy = (a: string, b: string): boolean => a.trim() === b.trim()
+
+/** Spells out what a reader could not see or could mistake: doubled spaces, and characters absent from what was asked. */
+export const reveal = (found: string, asked: string): string =>
+  found.replace(/ {2,}/g, (m) => '·'.repeat(m.length))
+    .replace(/[^\x20-\x7e·]/gu, (c) => (asked.includes(c) ? c : `[U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}]`))
 
 /** Only a plain number counts. "1000+" is text, and so is "". */
 export function parseNumber(s: string): number | undefined {
@@ -26,7 +31,7 @@ export function compareFilter(asked: Filter, all: readonly Filter[]): Check {
   if (f.op !== asked.op) return { ok: false, found, why: `The operator is "${f.op}"; "${asked.op}" was asked for.` }
   if (asked.op === 'is not empty') return { ok: true, found }
   const ok = FIELDS[asked.field] === 'number' ? parseNumber(f.value) === parseNumber(asked.value) : sameText(f.value, asked.value)
-  return ok ? { ok, found } : { ok, found, why: 'The value is different.' }
+  return ok ? { ok, found } : { ok, found: showFilter({ ...f, value: reveal(f.value, asked.value) }), why: 'The value is different.' }
 }
 
 export function extraFilters(asked: readonly Filter[], found: readonly Filter[]): Check {

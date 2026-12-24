@@ -90,7 +90,7 @@
       },
       {
         "key": "collateral",
-        "label": "Other campaigns the agent changed",
+        "label": "Changes to other campaigns",
         "asked": "none",
         "found": "none",
         "verdict": "VERIFIED"
@@ -129,9 +129,13 @@
       }
     },
     "contractDigest": "7b64997582a6de1ae76dc3fa0a5e97993f810b44a5949bee5549e4cd3501abdc",
-    "evidenceDigest": "69ca0042e8eab502f75a140c8abf23028d01034801085dbee6751337f3e015d7",
-    "readAt": "2026-12-22T18:49:49.884Z",
-    "ms": 3140,
-    "reads": 16
+    "target": {
+      "id": 103,
+      "revision": 2
+    },
+    "evidenceDigest": "c5656292db85d5c5fd978145acb9ae56e518d78f68c904b40709efabe31eb6ad",
+    "readAt": "2026-12-24T00:16:58.155Z",
+    "ms": 2681,
+    "reads": 17
   }
 }

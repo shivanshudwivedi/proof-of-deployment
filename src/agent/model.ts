@@ -5,7 +5,8 @@ import { ask } from '../model/claude-cli.ts'
 import { Recorder, withSession } from './browser.ts'
 import type { Agent, AgentReport } from './types.ts'
 
-const MAX_TURNS = 10
+/** A clean run takes 8 to 10. The rest is room to look into problems. */
+const MAX_TURNS = 25
 
 const turnSchema = (keys: string[]) => z.object({
   actions: z.array(z.object({

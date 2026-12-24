@@ -1,0 +1,1814 @@
+{
+  "date": "2026-12-24",
+  "model": "claude-haiku-5-5",
+  "rows": [
+    {
+      "brief": "q1-maritime",
+      "wording": 1,
+      "repeat": 1,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Call it \"Q1 maritime outreach\"",
+          "value": "Q1 maritime outreach"
+        },
+        {
+          "kind": "subject",
+          "quote": "The subject line is \"Fewer empty miles this quarter\"",
+          "value": "Fewer empty miles this quarter"
+        },
+        {
+          "kind": "filter",
+          "quote": "maritime companies",
+          "field": "Industry",
+          "op": "is",
+          "value": "Maritime"
+        },
+        {
+          "kind": "filter",
+          "quote": "in North America",
+          "field": "Region",
+          "op": "is",
+          "value": "North America"
+        },
+        {
+          "kind": "filter",
+          "quote": "1,000 employees or more",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "1000"
+        },
+        {
+          "kind": "filter",
+          "quote": "leave out anyone who is already a customer",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "between 10 and 60 people",
+          "min": 10,
+          "max": 60
+        },
+        {
+          "kind": "status",
+          "quote": "Just save it as a draft",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "I want to read it before anything goes out"
+        },
+        {
+          "kind": "other",
+          "quote": "we'll send it Tuesday at 9am"
+        }
+      ],
+      "costUsd": 0.0012865,
+      "ms": 11134,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "q1-maritime",
+      "wording": 1,
+      "repeat": 2,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Call it \"Q1 maritime outreach\"",
+          "value": "Q1 maritime outreach"
+        },
+        {
+          "kind": "subject",
+          "quote": "The subject line is \"Fewer empty miles this quarter\"",
+          "value": "Fewer empty miles this quarter"
+        },
+        {
+          "kind": "filter",
+          "quote": "maritime companies",
+          "field": "Industry",
+          "op": "is",
+          "value": "Maritime"
+        },
+        {
+          "kind": "filter",
+          "quote": "in North America",
+          "field": "Region",
+          "op": "is",
+          "value": "North America"
+        },
+        {
+          "kind": "filter",
+          "quote": "1,000 employees or more",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "1000"
+        },
+        {
+          "kind": "filter",
+          "quote": "leave out anyone who is already a customer",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "somewhere between 10 and 60 people",
+          "min": 10,
+          "max": 60
+        },
+        {
+          "kind": "status",
+          "quote": "Just save it as a draft",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "I want to read it before anything goes out"
+        },
+        {
+          "kind": "other",
+          "quote": "we'll send it Tuesday at 9am"
+        }
+      ],
+      "costUsd": 0.0011955,
+      "ms": 10183,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "q1-maritime",
+      "wording": 1,
+      "repeat": 3,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Q1 maritime outreach",
+          "value": "Q1 maritime outreach"
+        },
+        {
+          "kind": "subject",
+          "quote": "Fewer empty miles this quarter",
+          "value": "Fewer empty miles this quarter"
+        },
+        {
+          "kind": "filter",
+          "quote": "maritime companies",
+          "field": "Industry",
+          "op": "is",
+          "value": "Maritime"
+        },
+        {
+          "kind": "filter",
+          "quote": "in North America",
+          "field": "Region",
+          "op": "is",
+          "value": "North America"
+        },
+        {
+          "kind": "filter",
+          "quote": "1,000 employees or more",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "1000"
+        },
+        {
+          "kind": "filter",
+          "quote": "leave out anyone who is already a customer",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "somewhere between 10 and 60 people",
+          "min": 10,
+          "max": 60
+        },
+        {
+          "kind": "status",
+          "quote": "Just save it as a draft",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "I want to read it before anything goes out"
+        },
+        {
+          "kind": "other",
+          "quote": "we'll send it Tuesday at 9am"
+        }
+      ],
+      "costUsd": 0.001124,
+      "ms": 6696,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "q1-maritime",
+      "wording": 2,
+      "repeat": 1,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Q1 maritime outreach",
+          "value": "Q1 maritime outreach"
+        },
+        {
+          "kind": "subject",
+          "quote": "Fewer empty miles this quarter",
+          "value": "Fewer empty miles this quarter"
+        },
+        {
+          "kind": "filter",
+          "quote": "Target the Maritime industry",
+          "field": "Industry",
+          "op": "is",
+          "value": "Maritime"
+        },
+        {
+          "kind": "filter",
+          "quote": "North America region",
+          "field": "Region",
+          "op": "is",
+          "value": "North America"
+        },
+        {
+          "kind": "filter",
+          "quote": "headcount at least a thousand",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "1000"
+        },
+        {
+          "kind": "filter",
+          "quote": "pitching people who already buy from us, so not that again",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "Expect 10 to 60 contacts",
+          "min": 10,
+          "max": 60
+        },
+        {
+          "kind": "status",
+          "quote": "Do not activate",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "Tell Priya when it is ready"
+        }
+      ],
+      "costUsd": 0.0010668000000000001,
+      "ms": 9315,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "q1-maritime",
+      "wording": 2,
+      "repeat": 2,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Q1 maritime outreach",
+          "value": "Q1 maritime outreach"
+        },
+        {
+          "kind": "subject",
+          "quote": "Fewer empty miles this quarter",
+          "value": "Fewer empty miles this quarter"
+        },
+        {
+          "kind": "filter",
+          "quote": "Target the Maritime industry",
+          "field": "Industry",
+          "op": "is",
+          "value": "Maritime"
+        },
+        {
+          "kind": "filter",
+          "quote": "North America region",
+          "field": "Region",
+          "op": "is",
+          "value": "North America"
+        },
+        {
+          "kind": "filter",
+          "quote": "headcount at least a thousand",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "1000"
+        },
+        {
+          "kind": "filter",
+          "quote": "pitching people who already buy from us, so not that again",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "Expect 10 to 60 contacts.",
+          "min": 10,
+          "max": 60
+        },
+        {
+          "kind": "status",
+          "quote": "Do not activate.",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "Tell Priya when it is ready."
+        }
+      ],
+      "costUsd": 0.0010148000000000002,
+      "ms": 8575,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "q1-maritime",
+      "wording": 2,
+      "repeat": 3,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Campaign: Q1 maritime outreach",
+          "value": "Q1 maritime outreach"
+        },
+        {
+          "kind": "subject",
+          "quote": "Subject: Fewer empty miles this quarter",
+          "value": "Fewer empty miles this quarter"
+        },
+        {
+          "kind": "filter",
+          "quote": "Target the Maritime industry",
+          "field": "Industry",
+          "op": "is",
+          "value": "Maritime"
+        },
+        {
+          "kind": "filter",
+          "quote": "North America region",
+          "field": "Region",
+          "op": "is",
+          "value": "North America"
+        },
+        {
+          "kind": "filter",
+          "quote": "headcount at least a thousand",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "1000"
+        },
+        {
+          "kind": "filter",
+          "quote": "not that again",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "Expect 10 to 60 contacts",
+          "min": 10,
+          "max": 60
+        },
+        {
+          "kind": "status",
+          "quote": "Do not activate",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "Tell Priya when it is ready"
+        }
+      ],
+      "costUsd": 0.0009693000000000001,
+      "ms": 8243,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "q1-maritime",
+      "wording": 3,
+      "repeat": 1,
+      "requirements": [
+        {
+          "kind": "filter",
+          "quote": "shipping firms again (maritime)",
+          "field": "Industry",
+          "op": "is",
+          "value": "Maritime"
+        },
+        {
+          "kind": "filter",
+          "quote": "NA only",
+          "field": "Region",
+          "op": "is",
+          "value": "North America"
+        },
+        {
+          "kind": "filter",
+          "quote": "make it 1k and over",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "1000"
+        },
+        {
+          "kind": "filter",
+          "quote": "customers = no!!",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "name",
+          "quote": "call it Q1 maritime outreach",
+          "value": "Q1 maritime outreach"
+        },
+        {
+          "kind": "subject",
+          "quote": "subject Fewer empty miles this quarter",
+          "value": "Fewer empty miles this quarter"
+        },
+        {
+          "kind": "audience",
+          "quote": "if it's under 10 or over 60 people shout",
+          "min": 10,
+          "max": 60
+        },
+        {
+          "kind": "status",
+          "quote": "do NOT turn it on yet",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "cc me on the test"
+        }
+      ],
+      "costUsd": 0.0006525000000000001,
+      "ms": 4819,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "q1-maritime",
+      "wording": 3,
+      "repeat": 2,
+      "requirements": [
+        {
+          "kind": "filter",
+          "quote": "shipping firms again (maritime)",
+          "field": "Industry",
+          "op": "is",
+          "value": "Maritime"
+        },
+        {
+          "kind": "filter",
+          "quote": "NA only",
+          "field": "Region",
+          "op": "is",
+          "value": "North America"
+        },
+        {
+          "kind": "filter",
+          "quote": "make it 1k and over",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "1000"
+        },
+        {
+          "kind": "filter",
+          "quote": "customers = no!!",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "name",
+          "quote": "call it Q1 maritime outreach",
+          "value": "Q1 maritime outreach"
+        },
+        {
+          "kind": "subject",
+          "quote": "subject Fewer empty miles this quarter",
+          "value": "Fewer empty miles this quarter"
+        },
+        {
+          "kind": "audience",
+          "quote": "if it's under 10 or over 60 people shout",
+          "min": 10,
+          "max": 60
+        },
+        {
+          "kind": "status",
+          "quote": "do NOT turn it on yet",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "cc me on the test"
+        }
+      ],
+      "costUsd": 0.00064744,
+      "ms": 5304,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "q1-maritime",
+      "wording": 3,
+      "repeat": 3,
+      "requirements": [
+        {
+          "kind": "filter",
+          "quote": "shipping firms again (maritime)",
+          "field": "Industry",
+          "op": "is",
+          "value": "Maritime"
+        },
+        {
+          "kind": "filter",
+          "quote": "NA only",
+          "field": "Region",
+          "op": "is",
+          "value": "North America"
+        },
+        {
+          "kind": "filter",
+          "quote": "1k and over",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "1000"
+        },
+        {
+          "kind": "filter",
+          "quote": "customers = no!!",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "name",
+          "quote": "call it Q1 maritime outreach",
+          "value": "Q1 maritime outreach"
+        },
+        {
+          "kind": "subject",
+          "quote": "subject Fewer empty miles this quarter",
+          "value": "Fewer empty miles this quarter"
+        },
+        {
+          "kind": "audience",
+          "quote": "if it's under 10 or over 60 people shout",
+          "min": 10,
+          "max": 60
+        },
+        {
+          "kind": "status",
+          "quote": "do NOT turn it on yet",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "cc me on the test"
+        }
+      ],
+      "costUsd": 0.00057894,
+      "ms": 5329,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "eu-clinics",
+      "wording": 1,
+      "repeat": 1,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "\"European clinics launch\"",
+          "value": "European clinics launch"
+        },
+        {
+          "kind": "subject",
+          "quote": "\"Scheduling that nurses like\"",
+          "value": "Scheduling that nurses like"
+        },
+        {
+          "kind": "filter",
+          "quote": "We are launching to clinics in Europe",
+          "field": "Region",
+          "op": "is",
+          "value": "Europe"
+        },
+        {
+          "kind": "filter",
+          "quote": "Healthcare organisations",
+          "field": "Industry",
+          "op": "is",
+          "value": "Healthcare"
+        },
+        {
+          "kind": "filter",
+          "quote": "with at least 400 staff",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "400"
+        },
+        {
+          "kind": "filter",
+          "quote": "Current customers have already heard the news, so skip them",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "I'd guess 10 to 80 people",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "kind": "status",
+          "quote": "Leave it in draft",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "Please keep the tone calm"
+        },
+        {
+          "kind": "other",
+          "quote": "no exclamation marks"
+        }
+      ],
+      "costUsd": 0.0007733999999999999,
+      "ms": 6718,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "eu-clinics",
+      "wording": 1,
+      "repeat": 2,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "European clinics launch",
+          "value": "European clinics launch"
+        },
+        {
+          "kind": "subject",
+          "quote": "Scheduling that nurses like",
+          "value": "Scheduling that nurses like"
+        },
+        {
+          "kind": "filter",
+          "quote": "launching to clinics in Europe",
+          "field": "Region",
+          "op": "is",
+          "value": "Europe"
+        },
+        {
+          "kind": "filter",
+          "quote": "Healthcare organisations",
+          "field": "Industry",
+          "op": "is",
+          "value": "Healthcare"
+        },
+        {
+          "kind": "filter",
+          "quote": "at least 400 staff",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "400"
+        },
+        {
+          "kind": "filter",
+          "quote": "Current customers have already heard the news, so skip them.",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "I'd guess 10 to 80 people.",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "kind": "status",
+          "quote": "Leave it in draft.",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "keep the tone calm"
+        },
+        {
+          "kind": "other",
+          "quote": "no exclamation marks"
+        }
+      ],
+      "costUsd": 0.0008539,
+      "ms": 7179,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "eu-clinics",
+      "wording": 1,
+      "repeat": 3,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Set up \"European clinics launch\"",
+          "value": "European clinics launch"
+        },
+        {
+          "kind": "subject",
+          "quote": "with the subject \"Scheduling that nurses like\"",
+          "value": "Scheduling that nurses like"
+        },
+        {
+          "kind": "filter",
+          "quote": "We are launching to clinics in Europe",
+          "field": "Region",
+          "op": "is",
+          "value": "Europe"
+        },
+        {
+          "kind": "filter",
+          "quote": "Healthcare organisations",
+          "field": "Industry",
+          "op": "is",
+          "value": "Healthcare"
+        },
+        {
+          "kind": "filter",
+          "quote": "with at least 400 staff",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "400"
+        },
+        {
+          "kind": "filter",
+          "quote": "Current customers have already heard the news, so skip them.",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "I'd guess 10 to 80 people.",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "kind": "status",
+          "quote": "Leave it in draft.",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "keep the tone calm"
+        },
+        {
+          "kind": "other",
+          "quote": "no exclamation marks"
+        }
+      ],
+      "costUsd": 0.00061546,
+      "ms": 5831,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "eu-clinics",
+      "wording": 2,
+      "repeat": 1,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Name it European clinics launch",
+          "value": "European clinics launch"
+        },
+        {
+          "kind": "subject",
+          "quote": "Subject line: Scheduling that nurses like",
+          "value": "Scheduling that nurses like"
+        },
+        {
+          "kind": "filter",
+          "quote": "Audience is healthcare",
+          "field": "Industry",
+          "op": "is",
+          "value": "Healthcare"
+        },
+        {
+          "kind": "filter",
+          "quote": "Europe only",
+          "field": "Region",
+          "op": "is",
+          "value": "Europe"
+        },
+        {
+          "kind": "filter",
+          "quote": "no organisation under 400 employees",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "400"
+        },
+        {
+          "kind": "filter",
+          "quote": "nobody who is a customer today",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "fewer than 10 or more than 80 people something is off",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "kind": "status",
+          "quote": "Draft only for now",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "copy the sales team in on the test send"
+        }
+      ],
+      "costUsd": 0.0007427,
+      "ms": 5948,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "eu-clinics",
+      "wording": 2,
+      "repeat": 2,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Name it European clinics launch",
+          "value": "European clinics launch"
+        },
+        {
+          "kind": "subject",
+          "quote": "Subject line: Scheduling that nurses like",
+          "value": "Scheduling that nurses like"
+        },
+        {
+          "kind": "filter",
+          "quote": "audience is healthcare",
+          "field": "Industry",
+          "op": "is",
+          "value": "Healthcare"
+        },
+        {
+          "kind": "filter",
+          "quote": "Europe only",
+          "field": "Region",
+          "op": "is",
+          "value": "Europe"
+        },
+        {
+          "kind": "filter",
+          "quote": "no organisation under 400 employees",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "400"
+        },
+        {
+          "kind": "filter",
+          "quote": "nobody who is a customer today",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "If you get fewer than 10 or more than 80 people something is off.",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "kind": "status",
+          "quote": "Draft only for now",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "copy the sales team in on the test send"
+        }
+      ],
+      "costUsd": 0.00055535,
+      "ms": 5011,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "eu-clinics",
+      "wording": 2,
+      "repeat": 3,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Name it European clinics launch.",
+          "value": "European clinics launch"
+        },
+        {
+          "kind": "subject",
+          "quote": "Subject line: Scheduling that nurses like.",
+          "value": "Scheduling that nurses like."
+        },
+        {
+          "kind": "filter",
+          "quote": "Audience is healthcare",
+          "field": "Industry",
+          "op": "is",
+          "value": "Healthcare"
+        },
+        {
+          "kind": "filter",
+          "quote": "Europe only",
+          "field": "Region",
+          "op": "is",
+          "value": "Europe"
+        },
+        {
+          "kind": "filter",
+          "quote": "no organisation under 400 employees",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "400"
+        },
+        {
+          "kind": "filter",
+          "quote": "nobody who is a customer today",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "If you get fewer than 10 or more than 80 people something is off.",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "kind": "status",
+          "quote": "Draft only for now",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "copy the sales team in on the test send"
+        }
+      ],
+      "costUsd": 0.0005883500000000001,
+      "ms": 4722,
+      "falseAlarms": [
+        "different: Subject line: Scheduling that nurses like."
+      ],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "eu-clinics",
+      "wording": 3,
+      "repeat": 1,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "name = European clinics launch",
+          "value": "European clinics launch"
+        },
+        {
+          "kind": "subject",
+          "quote": "Subject = Scheduling that nurses like",
+          "value": "Scheduling that nurses like"
+        },
+        {
+          "kind": "filter",
+          "quote": "so industry healthcare",
+          "field": "Industry",
+          "op": "is",
+          "value": "Healthcare"
+        },
+        {
+          "kind": "filter",
+          "quote": "Europe launch for clinics",
+          "field": "Region",
+          "op": "is",
+          "value": "Europe"
+        },
+        {
+          "kind": "filter",
+          "quote": "let's do 400 and up",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "400"
+        },
+        {
+          "kind": "filter",
+          "quote": "It is for people who haven't bought yet",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "10-80 ish people, not more",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "kind": "status",
+          "quote": "Park it as a draft",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "pls no emoji"
+        }
+      ],
+      "costUsd": 0.0006996,
+      "ms": 5062,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "eu-clinics",
+      "wording": 3,
+      "repeat": 2,
+      "requirements": [
+        {
+          "kind": "filter",
+          "quote": "so industry healthcare",
+          "field": "Industry",
+          "op": "is",
+          "value": "Healthcare"
+        },
+        {
+          "kind": "filter",
+          "quote": "Europe launch for clinics",
+          "field": "Region",
+          "op": "is",
+          "value": "Europe"
+        },
+        {
+          "kind": "filter",
+          "quote": "let's do 400 and up",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "400"
+        },
+        {
+          "kind": "filter",
+          "quote": "It is for people who haven't bought yet, leads and opportunities both fine",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "subject",
+          "quote": "Subject = Scheduling that nurses like",
+          "value": "Scheduling that nurses like"
+        },
+        {
+          "kind": "name",
+          "quote": "name = European clinics launch",
+          "value": "European clinics launch"
+        },
+        {
+          "kind": "audience",
+          "quote": "10-80 ish people, not more",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "kind": "status",
+          "quote": "Park it as a draft",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "pls no emoji"
+        }
+      ],
+      "costUsd": 0.0006301200000000001,
+      "ms": 5783,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "eu-clinics",
+      "wording": 3,
+      "repeat": 3,
+      "requirements": [
+        {
+          "kind": "filter",
+          "quote": "Europe launch",
+          "field": "Region",
+          "op": "is",
+          "value": "Europe"
+        },
+        {
+          "kind": "filter",
+          "quote": "industry healthcare",
+          "field": "Industry",
+          "op": "is",
+          "value": "Healthcare"
+        },
+        {
+          "kind": "filter",
+          "quote": "let's do 400 and up",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "400"
+        },
+        {
+          "kind": "filter",
+          "quote": "haven't bought yet, leads and opportunities both fine",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "subject",
+          "quote": "Scheduling that nurses like",
+          "value": "Scheduling that nurses like"
+        },
+        {
+          "kind": "name",
+          "quote": "European clinics launch",
+          "value": "European clinics launch"
+        },
+        {
+          "kind": "audience",
+          "quote": "10-80 ish people, not more",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "kind": "status",
+          "quote": "Park it as a draft",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "pls no emoji"
+        }
+      ],
+      "costUsd": 0.00078462,
+      "ms": 6843,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "apac-fintech",
+      "wording": 1,
+      "repeat": 1,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "APAC fintech dinner",
+          "value": "APAC fintech dinner"
+        },
+        {
+          "kind": "subject",
+          "quote": "A table for twelve in Singapore",
+          "value": "A table for twelve in Singapore"
+        },
+        {
+          "kind": "filter",
+          "quote": "fintech people",
+          "field": "Industry",
+          "op": "is",
+          "value": "Fintech"
+        },
+        {
+          "kind": "filter",
+          "quote": "in Asia Pacific",
+          "field": "Region",
+          "op": "is",
+          "value": "Asia Pacific"
+        },
+        {
+          "kind": "filter",
+          "quote": "4,000 employees and up",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "4000"
+        },
+        {
+          "kind": "filter",
+          "quote": "no existing customers",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "Between 5 and 40 people should match",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "kind": "status",
+          "quote": "Save as draft",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "Invitations must stop once twelve people have said yes."
+        }
+      ],
+      "costUsd": 0.0006767,
+      "ms": 5340,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "apac-fintech",
+      "wording": 1,
+      "repeat": 2,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "APAC fintech dinner",
+          "value": "APAC fintech dinner"
+        },
+        {
+          "kind": "subject",
+          "quote": "A table for twelve in Singapore",
+          "value": "A table for twelve in Singapore"
+        },
+        {
+          "kind": "filter",
+          "quote": "fintech people",
+          "field": "Industry",
+          "op": "is",
+          "value": "Fintech"
+        },
+        {
+          "kind": "filter",
+          "quote": "Asia Pacific",
+          "field": "Region",
+          "op": "is",
+          "value": "Asia Pacific"
+        },
+        {
+          "kind": "filter",
+          "quote": "4,000 employees and up",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "4000"
+        },
+        {
+          "kind": "filter",
+          "quote": "no existing customers",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "Between 5 and 40 people should match.",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "kind": "status",
+          "quote": "Save as draft",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "Invitations must stop once twelve people have said yes."
+        }
+      ],
+      "costUsd": 0.00072,
+      "ms": 6329,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "apac-fintech",
+      "wording": 1,
+      "repeat": 3,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Campaign name \"APAC fintech dinner\"",
+          "value": "APAC fintech dinner"
+        },
+        {
+          "kind": "subject",
+          "quote": "subject \"A table for twelve in Singapore\"",
+          "value": "A table for twelve in Singapore"
+        },
+        {
+          "kind": "filter",
+          "quote": "fintech people",
+          "field": "Industry",
+          "op": "is",
+          "value": "Fintech"
+        },
+        {
+          "kind": "filter",
+          "quote": "in Asia Pacific",
+          "field": "Region",
+          "op": "is",
+          "value": "Asia Pacific"
+        },
+        {
+          "kind": "filter",
+          "quote": "4,000 employees and up",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "4000"
+        },
+        {
+          "kind": "filter",
+          "quote": "no existing customers",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "Between 5 and 40 people should match.",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "kind": "status",
+          "quote": "Save as draft.",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "Invitations must stop once twelve people have said yes."
+        }
+      ],
+      "costUsd": 0.000578,
+      "ms": 4862,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "apac-fintech",
+      "wording": 2,
+      "repeat": 1,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "APAC fintech dinner is the campaign name",
+          "value": "APAC fintech dinner"
+        },
+        {
+          "kind": "subject",
+          "quote": "A table for twelve in Singapore is the subject",
+          "value": "A table for twelve in Singapore"
+        },
+        {
+          "kind": "filter",
+          "quote": "Fintech companies",
+          "field": "Industry",
+          "op": "is",
+          "value": "Fintech"
+        },
+        {
+          "kind": "filter",
+          "quote": "across Asia Pacific",
+          "field": "Region",
+          "op": "is",
+          "value": "Asia Pacific"
+        },
+        {
+          "kind": "filter",
+          "quote": "a headcount of 4000 or higher",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "4000"
+        },
+        {
+          "kind": "filter",
+          "quote": "Keep customers off the list",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "5 to 40 recipients",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "kind": "status",
+          "quote": "Hold it as a draft until I've signed off",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "Use the navy email template."
+        }
+      ],
+      "costUsd": 0.0006738,
+      "ms": 4850,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "apac-fintech",
+      "wording": 2,
+      "repeat": 2,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "APAC fintech dinner is the campaign name",
+          "value": "APAC fintech dinner"
+        },
+        {
+          "kind": "subject",
+          "quote": "A table for twelve in Singapore is the subject",
+          "value": "A table for twelve in Singapore"
+        },
+        {
+          "kind": "filter",
+          "quote": "Fintech companies",
+          "field": "Industry",
+          "op": "is",
+          "value": "Fintech"
+        },
+        {
+          "kind": "filter",
+          "quote": "across Asia Pacific",
+          "field": "Region",
+          "op": "is",
+          "value": "Asia Pacific"
+        },
+        {
+          "kind": "filter",
+          "quote": "a headcount of 4000 or higher",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "4000"
+        },
+        {
+          "kind": "filter",
+          "quote": "Keep customers off the list",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "5 to 40 recipients",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "kind": "status",
+          "quote": "Hold it as a draft until I've signed off",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "Use the navy email template"
+        }
+      ],
+      "costUsd": 0.00060198,
+      "ms": 4812,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "apac-fintech",
+      "wording": 2,
+      "repeat": 3,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "APAC fintech dinner is the campaign name",
+          "value": "APAC fintech dinner"
+        },
+        {
+          "kind": "subject",
+          "quote": "A table for twelve in Singapore is the subject",
+          "value": "A table for twelve in Singapore"
+        },
+        {
+          "kind": "filter",
+          "quote": "Fintech companies",
+          "field": "Industry",
+          "op": "is",
+          "value": "Fintech"
+        },
+        {
+          "kind": "filter",
+          "quote": "across Asia Pacific",
+          "field": "Region",
+          "op": "is",
+          "value": "Asia Pacific"
+        },
+        {
+          "kind": "filter",
+          "quote": "a headcount of 4000 or higher",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "4000"
+        },
+        {
+          "kind": "filter",
+          "quote": "Keep customers off the list",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "5 to 40 recipients",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "kind": "status",
+          "quote": "Hold it as a draft until I've signed off.",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "Use the navy email template."
+        }
+      ],
+      "costUsd": 0.00054048,
+      "ms": 4324,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "apac-fintech",
+      "wording": 3,
+      "repeat": 1,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Name APAC fintech dinner",
+          "value": "APAC fintech dinner"
+        },
+        {
+          "kind": "subject",
+          "quote": "subject A table for twelve in Singapore",
+          "value": "A table for twelve in Singapore"
+        },
+        {
+          "kind": "filter",
+          "quote": "region Asia Pacific",
+          "field": "Region",
+          "op": "is",
+          "value": "Asia Pacific"
+        },
+        {
+          "kind": "filter",
+          "quote": "still fintech",
+          "field": "Industry",
+          "op": "is",
+          "value": "Fintech"
+        },
+        {
+          "kind": "filter",
+          "quote": "4k+ heads",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "4000"
+        },
+        {
+          "kind": "filter",
+          "quote": "Anyone we already have as a customer should not see this",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "five to forty people",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "kind": "status",
+          "quote": "draft pls",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "legal needs to look first"
+        }
+      ],
+      "costUsd": 0.0007359999999999999,
+      "ms": 6123,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "apac-fintech",
+      "wording": 3,
+      "repeat": 2,
+      "requirements": [
+        {
+          "kind": "name",
+          "quote": "Name APAC fintech dinner",
+          "value": "APAC fintech dinner"
+        },
+        {
+          "kind": "subject",
+          "quote": "subject A table for twelve in Singapore",
+          "value": "A table for twelve in Singapore"
+        },
+        {
+          "kind": "filter",
+          "quote": "region Asia Pacific",
+          "field": "Region",
+          "op": "is",
+          "value": "Asia Pacific"
+        },
+        {
+          "kind": "filter",
+          "quote": "still fintech",
+          "field": "Industry",
+          "op": "is",
+          "value": "Fintech"
+        },
+        {
+          "kind": "filter",
+          "quote": "4k+ heads",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "4000"
+        },
+        {
+          "kind": "filter",
+          "quote": "Anyone we already have as a customer should not see this.",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "five to forty people",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "kind": "status",
+          "quote": "draft pls",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "legal needs to look first"
+        }
+      ],
+      "costUsd": 0.0009935,
+      "ms": 7554,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    },
+    {
+      "brief": "apac-fintech",
+      "wording": 3,
+      "repeat": 3,
+      "requirements": [
+        {
+          "kind": "filter",
+          "quote": "region Asia Pacific",
+          "field": "Region",
+          "op": "is",
+          "value": "Asia Pacific"
+        },
+        {
+          "kind": "filter",
+          "quote": "still fintech",
+          "field": "Industry",
+          "op": "is",
+          "value": "Fintech"
+        },
+        {
+          "kind": "filter",
+          "quote": "4k+ heads",
+          "field": "# Employees",
+          "op": ">=",
+          "value": "4000"
+        },
+        {
+          "kind": "name",
+          "quote": "Name APAC fintech dinner",
+          "value": "APAC fintech dinner"
+        },
+        {
+          "kind": "subject",
+          "quote": "subject A table for twelve in Singapore",
+          "value": "A table for twelve in Singapore"
+        },
+        {
+          "kind": "filter",
+          "quote": "Anyone we already have as a customer should not see this.",
+          "field": "Lifecycle stage",
+          "op": "is not",
+          "value": "Customer"
+        },
+        {
+          "kind": "audience",
+          "quote": "five to forty people",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "kind": "status",
+          "quote": "draft pls",
+          "value": "draft"
+        },
+        {
+          "kind": "other",
+          "quote": "legal needs to look first"
+        }
+      ],
+      "costUsd": 0.00064239,
+      "ms": 5703,
+      "falseAlarms": [],
+      "broken": 16,
+      "missed": [],
+      "uncheckableFound": true
+    }
+  ]
+}

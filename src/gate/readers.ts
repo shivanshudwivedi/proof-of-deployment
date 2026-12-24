@@ -1,6 +1,24 @@
 import { shoot, withSession } from '../agent/browser.ts'
 import { FilterSchema, StatusValue, type Filter, type Status } from '../contract.ts'
-import type { ApiSnapshot } from '../platform/server.ts'
+
+/** One campaign as the read API reports it. */
+export interface ApiCampaign {
+  id: number
+  /** Goes up by one with every change, whoever makes it. */
+  revision: number
+  ref: string
+  name: string
+  status: Status
+  subject: string
+  filters: Filter[]
+  audienceCount: number
+  updatedBy: string
+}
+export interface ApiSnapshot {
+  /** Server time the data was current. The gate rejects anything older than the agent's last action. */
+  asOf: number
+  campaigns: ApiCampaign[]
+}
 
 /** What a person would see on opening the campaign in a new session. */
 export interface ScreenView {

@@ -2,11 +2,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { BRIEFS } from '../src/bench/scenarios.ts'
 import { verify, type GateInput } from '../src/gate/gate.ts'
-import type { ScreenView } from '../src/gate/readers.ts'
-import type { ApiCampaign, ApiSnapshot } from '../src/platform/server.ts'
+import type { ApiCampaign, ApiSnapshot, ScreenView } from '../src/gate/readers.ts'
 
 const contract = BRIEFS[0]!
-const good: ApiCampaign = { id: 9, ref: contract.ref, name: contract.name, status: 'draft', subject: contract.subject, filters: contract.filters, audienceCount: 24, updatedBy: 'agent' }
+const good: ApiCampaign = { id: 9, revision: 2, ref: contract.ref, name: contract.name, status: 'draft', subject: contract.subject, filters: contract.filters, audienceCount: 24, updatedBy: 'agent' }
 const other: ApiCampaign = { ...good, id: 1, ref: 'other', name: 'Other', updatedBy: 'dana' }
 const view = (c: ApiCampaign, matches = 1): ScreenView => ({ matches, name: c.name, status: c.status, subject: c.subject, filters: c.filters, shot: '' })
 const snap = (...campaigns: ApiCampaign[]): ApiSnapshot => ({ asOf: Date.now(), campaigns })
@@ -65,6 +64,18 @@ test('blames the agent only for its own changes elsewhere', async () => {
   assert.equal(line(mine, 'collateral').verdict, 'MISMATCH')
   const coworker = await run({ api: () => snap({ ...other, subject: 'x' }, good) })
   assert.equal(coworker.decision, 'release')
+})
+
+test('a campaign that disappeared is held, because the API does not say who deleted it', async () => {
+  const r = await run({ api: () => snap(good) })
+  assert.equal(r.decision, 'hold')
+  assert.equal(line(r, 'collateral').found, 'Other deleted')
+})
+
+test('hidden differences are spelled out', async () => {
+  const sneaky = { ...good, subject: contract.subject.replace(' ', '  ').replace('miles', 'mi\u200bles') }
+  const r = await run({ api: () => snap(other, sneaky), screen: () => view(sneaky) })
+  assert.equal(line(r, 'subject').found, 'Fewer··empty mi[U+200B]les this quarter')
 })
 
 test('cannot vouch for other campaigns without a reading from before the run', async () => {

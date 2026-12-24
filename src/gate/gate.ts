@@ -1,7 +1,6 @@
 import { digest, showFilter, type Contract, type Filter } from '../contract.ts'
-import type { ApiCampaign, ApiSnapshot } from '../platform/server.ts'
-import { compareFilter, extraFilters, sameCopy, type Check } from './compare.ts'
-import type { Readers, ScreenView } from './readers.ts'
+import { compareFilter, extraFilters, reveal, sameCopy, type Check } from './compare.ts'
+import type { ApiCampaign, ApiSnapshot, Readers, ScreenView } from './readers.ts'
 
 export type Verdict = 'VERIFIED' | 'MISMATCH' | 'UNPROVEN'
 /** release: every line verified. block: something is wrong. hold: nothing is known to be wrong, but it is not proven. */
@@ -22,6 +21,8 @@ export interface Receipt {
   lines: Line[]
   contract: Contract
   contractDigest: string
+  /** The exact campaign and revision that was checked. */
+  target?: { id: number; revision: number }
   /** Digest of everything the gate read, so the receipt can be matched to stored evidence. */
   evidenceDigest: string
   readAt: string
@@ -52,12 +53,14 @@ interface LineSpec {
   label: string
   asked: string
   api: (target: ApiCampaign, all: ApiCampaign[]) => Check
+  /** Something no channel can settle, whatever the values say. */
+  unknown?: (all: ApiCampaign[]) => Pick<Line, 'found' | 'why'> | undefined
   /** Missing when the screen does not show this. */
   screen?: (view: ScreenView) => Check
 }
 
 const text = (asked: string, found: string): Check =>
-  sameCopy(asked, found) ? { ok: true, found } : { ok: false, found: found.trim() || 'empty', why: 'The text is different.' }
+  sameCopy(asked, found) ? { ok: true, found } : { ok: false, found: reveal(found.trim(), asked) || 'empty', why: 'The text is different.' }
 const count = (n: number): Check =>
   n === 1 ? { ok: true, found: '1' } : { ok: false, found: String(n), why: 'More than one campaign carries this reference. A retry probably ran twice.' }
 
@@ -79,7 +82,7 @@ function specs(c: Contract, before: ApiSnapshot | undefined, agentIdentity: stri
         const ok = t.audienceCount >= c.audience.min && t.audienceCount <= c.audience.max
         return ok ? { ok, found: String(t.audienceCount) } : { ok, found: String(t.audienceCount), why: 'Outside the approved range.' }
       } },
-    { key: 'collateral', label: 'Other campaigns the agent changed', asked: 'none', api: (_, all) => collateral(c.ref, before, all, agentIdentity) },
+    { key: 'collateral', label: 'Changes to other campaigns', asked: 'none', api: (_, all) => collateral(c.ref, before, all, agentIdentity), unknown: (all) => missing(before, all) },
   ]
 }
 
@@ -90,6 +93,13 @@ function collateral(ref: string, before: ApiSnapshot | undefined, now: ApiCampai
   const old = new Map(before?.campaigns.map((x) => [x.id, digest(x)]))
   const touched = now.filter((x) => x.ref !== ref && x.updatedBy === agent && old.get(x.id) !== digest(x)).map((x) => x.name)
   return touched.length ? { ok: false, found: touched.join(', '), why: 'The agent changed something outside this job.' } : { ok: true, found: 'none' }
+}
+
+/** The API does not say who deleted something, so a missing campaign is a question for a person, not a verdict. */
+function missing(before: ApiSnapshot | undefined, now: ApiCampaign[]): Pick<Line, 'found' | 'why'> | undefined {
+  if (!before) return { found: 'not known', why: 'No reading was taken before the run.' }
+  const gone = before.campaigns.filter((x) => !now.some((y) => y.id === x.id)).map((x) => x.name)
+  return gone.length ? { found: `${gone.join(', ')} deleted`, why: 'It was there before the run. The API does not say who deleted it.' } : undefined
 }
 
 /**
@@ -141,8 +151,9 @@ export async function verify(input: GateInput): Promise<Receipt> {
         ? { ...base, found: '0', verdict: 'MISMATCH', why: 'No campaign carries this reference.' }
         : { ...base, found: 'not known', verdict: 'UNPROVEN', why: 'There is no campaign to check.' }
     }
-    if (s.key === 'collateral' && !before) return { ...base, found: 'not known', verdict: 'UNPROVEN', why: 'No reading was taken before the run.' }
     const a = s.api(target, api.campaigns)
+    const unknown = a.ok && s.unknown?.(api.campaigns)
+    if (unknown) return { ...base, ...unknown, verdict: 'UNPROVEN' }
     if (!s.screen) return { ...base, ...result(a) }
     if (!screen) return a.ok ? { ...base, found: a.found, verdict: 'UNPROVEN', why: screenProblem } : { ...base, ...result(a) }
     const v = s.screen(screen)
@@ -159,7 +170,7 @@ export async function verify(input: GateInput): Promise<Receipt> {
   const { shot, ...screenData } = screen ?? { shot: undefined }
   return {
     decision: lines.some((l) => l.verdict === 'MISMATCH') ? 'block' : lines.every((l) => l.verdict === 'VERIFIED') ? 'release' : 'hold',
-    lines, contract, contractDigest: digest(contract), evidenceDigest: digest({ before, api, screen: screenData }),
+    lines, contract, contractDigest: digest(contract), ...(target ? { target: { id: target.id, revision: target.revision } } : {}), evidenceDigest: digest({ before, api, screen: screenData }),
     readAt: new Date().toISOString(), ms: Date.now() - started, reads, ...(shot ? { screenShot: shot } : {}),
   }
 }

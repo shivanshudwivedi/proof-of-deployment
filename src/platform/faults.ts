@@ -19,6 +19,7 @@ export const FAULTS = {
   session_expired: 'The session lapses; saves return a login page with status 200.',
   wrong_target: 'The save lands on a different, existing campaign.',
   unexpected_activation: 'Saving a draft also sets it live.',
+  quota_eviction: 'The plan is full, so creating a campaign deletes the oldest one.',
   engine_divergence: 'The API reports every filter; the sending engine is missing one.',
 
   // Evidence problems: the campaign may be fine, but it cannot be confirmed.

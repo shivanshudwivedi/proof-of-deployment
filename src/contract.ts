@@ -32,7 +32,7 @@ export const StatusValue = z.enum(STATUSES)
  */
 export const ContractSchema = z
   .object({
-    ref: z.string().min(4),
+    ref: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{3,63}$/, 'use 4 to 64 letters, digits, dashes or underscores'),
     name: z.string().min(1),
     subject: z.string().min(1),
     status: StatusValue,

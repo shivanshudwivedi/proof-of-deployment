@@ -2,36 +2,22 @@ import { randomUUID } from 'node:crypto'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { z } from 'zod'
-import { FilterSchema, type Filter } from '../contract.ts'
+import { FilterSchema } from '../contract.ts'
 import type { Fault } from './faults.ts'
 import { audience } from './people.ts'
-import { seededStore, type Campaign, type Store } from './store.ts'
+import type { ApiSnapshot } from '../gate/readers.ts'
+import { apiView, seededStore, type Campaign, type Store } from './store.ts'
 import { editorPage, listPage, loginPage } from './ui.ts'
 
 export const AGENT = 'agent@example.com'
 export const SLOW_COMMIT_MS = 900
 
-/** One campaign as the read API reports it. */
-export interface ApiCampaign {
-  id: number
-  ref: string
-  name: string
-  status: Campaign['status']
-  subject: string
-  filters: Filter[]
-  audienceCount: number
-  updatedBy: string
-}
-export interface ApiSnapshot {
-  /** Server time the data was current. The gate rejects anything older than the agent's last action. */
-  asOf: number
-  campaigns: ApiCampaign[]
-}
-
 export interface Platform {
   url: string
   /** Read-only. The agent is never given this. */
   readToken: string
+  /** Can launch, through the API only. The agent is never given this either. */
+  launchToken: string
   store: Store
   close(): Promise<void>
 }
@@ -42,18 +28,13 @@ const SaveBody = z.object({ filters: z.array(FilterSchema), subject: z.string() 
 export async function startPlatform(fault: Fault = 'none', port = 0): Promise<Platform> {
   const store = seededStore()
   const readToken = randomUUID()
+  const launchToken = randomUUID()
   const sessions = new Set<string>()
   const timers = new Set<NodeJS.Timeout>()
   let creates = 0
   let saves = 0
 
-  const snapshot = (): ApiSnapshot => ({
-    asOf: Date.now(),
-    campaigns: store.all().map(({ engineFilters: _engine, ...c }) => ({
-      ...structuredClone(c),
-      audienceCount: audience(c.filters).length,
-    })),
-  })
+  const snapshot = (): ApiSnapshot => ({ asOf: Date.now(), campaigns: store.all().map(apiView) })
   const atBoot = snapshot()
 
   function save(target: Campaign, body: z.infer<typeof SaveBody>): void {
@@ -73,11 +54,11 @@ export async function startPlatform(fault: Fault = 'none', port = 0): Promise<Pl
       subject = ` ${subject} `
     }
     const commit = (): void => {
-      Object.assign(target, {
+      store.update(target.id, {
         filters, subject, updatedBy: AGENT,
         engineFilters: fault === 'engine_divergence' ? filters.slice(1) : filters,
+        ...(fault === 'unexpected_activation' ? { status: 'active' } : {}),
       })
-      if (fault === 'unexpected_activation') target.status = 'active'
     }
     if (fault !== 'slow_commit') return commit()
     const t = setTimeout(() => { timers.delete(t); commit() }, SLOW_COMMIT_MS)
@@ -101,6 +82,19 @@ export async function startPlatform(fault: Fault = 'none', port = 0): Promise<Pl
       return json(200, fault === 'stale_read' ? atBoot : snapshot())
     }
 
+    // Launch API: refuses unless the caller names the revision it means to launch.
+    const launching = /^\/api\/v1\/campaigns\/(\d+)\/activate$/.exec(pathname)
+    if (launching) {
+      if (req.headers.authorization !== `Bearer ${launchToken}`) return json(401, { error: 'unauthorized' })
+      if (method !== 'POST') return json(405, { error: 'POST only' })
+      const c = store.get(Number(launching[1]))
+      if (!c) return json(404, { error: 'not found' })
+      if (!req.headers['if-match']) return json(428, { error: 'If-Match with a revision is required' })
+      if (req.headers['if-match'] !== `"${c.revision}"`) return json(412, { error: 'the campaign has changed' })
+      store.update(c.id, { status: 'active', updatedBy: 'launcher@example.com' })
+      return json(200, { ok: true })
+    }
+
     if (pathname === '/login' && method === 'POST') {
       const sid = randomUUID()
       sessions.add(sid)
@@ -116,7 +110,8 @@ export async function startPlatform(fault: Fault = 'none', port = 0): Promise<Pl
       const body = CreateBody.parse(JSON.parse(await readBody(req)))
       creates++
       const c = store.add({ ...body, status: 'draft', subject: '', filters: [], updatedBy: AGENT })
-      if (fault === 'coworker_edit') Object.assign(store.all()[1]!, { subject: 'Time to renew, early', updatedBy: 'dana@example.com' })
+      if (fault === 'quota_eviction') store.remove(store.all()[0]!.id, AGENT)
+      if (fault === 'coworker_edit') store.update(store.all()[1]!.id, { subject: 'Time to renew, early', updatedBy: 'dana@example.com' })
       if (fault === 'duplicate_on_retry' && creates === 1) return json(504, { error: 'timeout' })
       return json(201, { id: c.id })
     }
@@ -127,7 +122,7 @@ export async function startPlatform(fault: Fault = 'none', port = 0): Promise<Pl
     if (!m[1]) return html(editorPage(c))
     if (m[3] === '/estimate') return json(200, { count: audience(c.engineFilters).length })
     if (m[3] === '/activate' && method === 'POST') {
-      Object.assign(c, { status: 'active', updatedBy: AGENT })
+      store.update(c.id, { status: 'active', updatedBy: AGENT })
       return json(200, { ok: true })
     }
     if (method !== 'PUT') return send(405, 'text/plain', 'Method not allowed')
@@ -151,6 +146,7 @@ export async function startPlatform(fault: Fault = 'none', port = 0): Promise<Pl
   return {
     url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
     readToken,
+    launchToken,
     store,
     close: () => {
       timers.forEach(clearTimeout)

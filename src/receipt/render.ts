@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import type { AgentRun } from '../agent/types.ts'
 import type { Decision, Line, Receipt, Verdict } from '../gate/gate.ts'
+import type { LaunchResult, Permit } from '../gate/launch.ts'
 import { esc, scriptJson } from '../platform/ui.ts'
+import { locate, type Preflight } from '../preflight/preflight.ts'
 
 const require = createRequire(import.meta.url)
 const font = (family: string, pkg: string, weight: number): string => {
@@ -32,22 +34,57 @@ const row = (l: Line, claims: Record<string, string>): string => `<tr class="${l
 <td class="p3" data-part="Found"><span>${esc(l.found)}</span>${l.why ? `<small>${esc(l.why)}</small>` : ''}${l.note ? `<small>${esc(l.note)}</small>` : ''}</td>
 <td class="mark">${MARK[l.verdict]}</td></tr>`
 
+/** The brief with every phrase that asked for something marked, so a reader can trace each line back to a person's words. */
+function briefSection(p: Preflight): string {
+  const spots = p.findings.flatMap((f) => {
+    const at = f.quote && locate(p.brief, f.quote)
+    return at ? [{ from: at[0], to: at[1], verdict: f.verdict }] : []
+  }).sort((a, b) => a.from - b.from)
+  let html = ''
+  let pos = 0
+  for (const s of spots) {
+    if (s.from < pos) continue // overlaps the previous phrase
+    html += `${esc(p.brief.slice(pos, s.from))}<mark class="${s.verdict}">${esc(p.brief.slice(s.from, s.to))}</mark>`
+    pos = s.to
+  }
+  html += esc(p.brief.slice(pos))
+  const loose = p.findings.filter((f) => f.verdict === 'uncheckable')
+  return `<section aria-labelledby="brief-h"><h2 id="brief-h">Where “Asked” came from</h2>
+<div class="brief"><blockquote>${html}</blockquote>
+<div class="loose">${loose.length
+    ? `<h3>Nothing checks ${loose.length === 1 ? 'this' : 'these'}</h3><p>The contract cannot hold ${loose.length === 1 ? 'it' : 'them'}, so a person has to remember.</p><ul>${loose.map((f) => `<li>${esc(f.quote)}</li>`).join('')}</ul>`
+    : '<h3>Every request has a line</h3>'}</div></div></section>
+`
+}
+
+function launchLine(x: ReceiptExtras): string {
+  if (x.launch?.launched === true) return 'Read back afterwards, and it is live.'
+  if (x.launch) return `${x.launch.launched === false ? 'Launch refused.' : 'Launch not confirmed.'} ${x.launch.why}`
+  if (x.permit) return `May launch revision ${x.permit.revision} until ${new Date(x.permit.expiresAt).toISOString().slice(11, 16)} UTC. Any edit cancels this.`
+  return 'No permit to launch was issued.'
+}
+
+export interface ReceiptExtras { permit?: Permit; launch?: LaunchResult; preflight?: Preflight }
+
 /** A single HTML file with no outside requests. */
-export function renderReceipt(r: Receipt, run: AgentRun, about: string): string {
+export function renderReceipt(r: Receipt, run: AgentRun, about: string, extras: ReceiptExtras = {}): string {
   const last = run.steps.length - 1
   const jpeg = (b64: string): string => `data:image/jpeg;base64,${b64}`
+  const refused = extras.launch && extras.launch.launched !== true
+  const look = refused ? 'block' : r.decision
+  const stamp = extras.launch ? (refused ? 'Not launched' : 'Launched') : STAMP[r.decision]
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(STAMP[r.decision])}: ${esc(r.contract.name)}</title>
+<title>${esc(stamp)}: ${esc(r.contract.name)}</title>
 <style>
 ${FONTS()}
 ${CSS}
 </style></head>
-<body class="${r.decision}">
+<body class="${look}">
 <header>
-  <div><p class="doc">Proof of deployment</p><h1>${esc(r.contract.name)}</h1><p class="lead">${headline(r)}</p>
+  <div><p class="doc">Proof of deployment</p><h1>${esc(r.contract.name)}</h1><p class="lead">${refused ? 'Every line matched at the check. Then the launch was stopped.' : headline(r)}</p>
   <p class="agent">The agent reported: <b>${esc(run.report.status)}</b>. “${esc(run.report.summary)}”</p></div>
-  <p class="stamp">${STAMP[r.decision]}</p>
+  <div class="ruling"><p class="stamp">${stamp}</p><p class="permit">${esc(launchLine(extras))}</p></div>
 </header>
 <main>
 <table>
@@ -56,7 +93,7 @@ ${CSS}
 <tbody>
 ${r.lines.map((l) => row(l, run.report.claims)).join('\n')}
 </tbody></table>
-<section aria-labelledby="replay-h"><h2 id="replay-h">What the agent saw, and what was saved</h2>
+${extras.preflight ? briefSection(extras.preflight) : ''}<section aria-labelledby="replay-h"><h2 id="replay-h">What the agent saw, and what was saved</h2>
 <div class="shots">
 <figure><div class="frame"><img id="shot" src="${jpeg(run.steps[last]!.shot)}" alt="Agent's screen at the selected step"></div>
 <figcaption><button id="play" type="button">Play the run</button><label for="scrub" id="step" aria-live="polite">Step ${last + 1} of ${last + 1}: ${esc(run.steps[last]!.label)}</label>
@@ -92,7 +129,7 @@ h1,h2,.doc,.stamp,thead th{font-family:"Barlow Condensed",sans-serif}
 h1{margin:4px 0 14px;font-weight:700;font-size:clamp(42px,7vw,76px);line-height:.95;letter-spacing:-.01em;text-wrap:balance}
 .lead{margin:0;font-size:22px;font-weight:600;max-width:48ch;line-height:1.35}
 .agent{margin:10px 0 0;max-width:60ch}
-.stamp{flex:none;margin:0;padding:10px 26px 12px;font-weight:700;font-size:58px;line-height:1;border:5px solid;border-radius:8px;outline:2px solid;outline-offset:4px;transform:rotate(-5deg)}
+.stamp{flex:none;white-space:nowrap;margin:0;padding:10px 26px 12px;font-weight:700;font-size:58px;line-height:1;border:5px solid;border-radius:8px;outline:2px solid;outline-offset:4px;transform:rotate(-5deg)}
 .release .stamp{color:var(--ok)}.block .stamp{color:var(--bad)}.hold .stamp{color:var(--wait)}
 table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
 caption{text-align:left;padding-bottom:14px}
@@ -121,13 +158,20 @@ button{font:600 16px Barlow,sans-serif;padding:9px 16px;border:0;border-radius:4
 :focus-visible{outline:3px solid var(--white);outline-offset:3px}
 footer{margin:64px 0 56px;padding-top:20px;border-top:1px solid #eef4f355}
 dl{display:flex;flex-wrap:wrap;gap:14px 40px;margin:0 0 14px}dt{font-size:15px}dd{margin:0;font:500 15px "Spline Sans Mono",monospace}
+.ruling{flex:none;text-align:center}.ruling .stamp{display:inline-block}.permit{margin:22px auto 0;max-width:270px;font-size:16px;line-height:1.4;text-wrap:balance}
+.brief{display:grid;grid-template-columns:1.9fr 1fr;gap:8px;color:var(--carbon)}
+blockquote{margin:0;padding:26px 30px 30px;background:var(--white);font-size:20px;line-height:1.75;white-space:pre-line}
+mark{background:none;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#26337d80}
+mark.uncheckable{background:var(--canary);text-decoration:none;padding:2px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.loose{background:var(--canary);padding:26px 26px 30px}h3{margin:0 0 8px;font:700 26px/1.05 "Barlow Condensed",sans-serif}.loose p{margin:0 0 12px}
+.loose ul{margin:0;padding-left:20px}.loose li{font:500 15.5px/1.55 "Spline Sans Mono",monospace;margin-bottom:6px}
 @media (prefers-reduced-motion:no-preference){
 tbody .p3,thead .p3{animation:lay .55s cubic-bezier(.2,.8,.2,1) both}
 .mismatch .p3{animation:lay .55s cubic-bezier(.2,.8,.2,1) both,slip .35s .6s cubic-bezier(.3,1.5,.5,1) backwards}
 .stamp{animation:press .28s .85s cubic-bezier(.2,.8,.3,1) both}
 @keyframes lay{from{transform:translateX(60px);opacity:0}}@keyframes slip{from{left:0}}@keyframes press{from{transform:rotate(-5deg) scale(1.5);opacity:0}}}
 @media (max-width:760px){
-header,main{padding-left:20px;padding-right:20px}header{flex-direction:column;align-items:flex-start;gap:28px;padding-top:36px}.stamp{font-size:42px;margin-left:8px}
+header,main{padding-left:20px;padding-right:20px}header{flex-direction:column;align-items:flex-start;gap:28px;padding-top:36px}.stamp{font-size:42px;margin-left:8px}.ruling{text-align:left}.permit{margin-left:0}.brief{grid-template-columns:1fr}blockquote,.loose{padding:20px}
 thead{display:none}table,tbody,tr,th,td,caption{display:block;width:auto}tr{margin-bottom:26px}tbody th{padding:0 0 6px}
 tbody td{border-left:0;padding:10px 14px}tbody .p1::before,tbody .p2::before,tbody .p3::before{content:attr(data-part);display:block;font-size:15px}
 .mismatch .p3{left:10px}.mark,.mismatch .mark{padding:6px 0 0}.shots{grid-template-columns:1fr}}
