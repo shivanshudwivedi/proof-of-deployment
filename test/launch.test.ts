@@ -54,7 +54,7 @@ test('a permit cannot be forged, altered, reused elsewhere or kept', async (t) =
   assert.match(why(await c.go({ permit: { ...good, revision: 99 } })), /altered/)
   assert.match(why(await c.go({ permit: { ...good, signature: '' } })), /altered/)
   assert.match(why(await c.go({ contractDigest: digest(BRIEFS[1]) })), /different contract/)
-  assert.match(why(await c.go({ now: good.expiresAt + 1 })), /expired/)
+  assert.match(why(await c.go({ permit: good, now: good.expiresAt + 1 })), /expired/)
   assert.equal(c.status(), 'draft')
 })
 
